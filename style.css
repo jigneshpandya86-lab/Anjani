@@ -1222,3 +1222,36 @@ footer ul a:hover { opacity: 1; text-decoration: underline; }
   .custom-branding-section .branding-card h3 { font-size:.84rem; }
   .custom-branding-section .branding-card p { font-size:.72rem; line-height:1.48; }
 }
+
+
+/* ─── COMPACT HERO-ATTACHED ROTATING SHOWCASE ─── */
+.hero-visual { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
+.hero-visual .bottle-wrap { flex:0 0 auto; }
+.hero-visual .focus-showcase-section { width:100%; max-width:470px; padding:0; margin:0; background:transparent; }
+.hero-visual .focus-showcase { border-radius:15px; box-shadow:0 10px 28px rgba(2,62,138,.18); }
+.hero-visual .focus-slide { min-height:132px; padding:16px 18px; gap:10px; }
+.hero-visual .focus-slide-copy { max-width:100%; }
+.hero-visual .focus-slide-index { font-size:.56rem; letter-spacing:1px; }
+.hero-visual .focus-slide h3 { font-size:clamp(1rem,1.6vw,1.25rem); margin:5px 0; line-height:1.2; }
+.hero-visual .focus-slide p { font-size:.72rem; line-height:1.4; margin:0 0 8px; }
+.hero-visual .focus-slide-cta { font-size:.68rem; padding:7px 11px; gap:7px; }
+.hero-visual .focus-slide-art { flex-basis:48px; width:48px; height:48px; font-size:1.6rem; border-radius:13px; }
+.hero-visual .focus-showcase-controls { padding:8px 12px; gap:8px; }
+.hero-visual .focus-showcase-note { display:none; }
+.hero-visual .focus-dot { width:6px; height:6px; }
+.hero-visual .focus-dot.is-active { width:17px; }
+.hero-visual .focus-showcase-arrows button { width:27px; height:27px; font-size:.8rem; }
+@media(max-width:850px) {
+  .hero-visual .focus-showcase-section { max-width:100%; }
+  .hero-visual .focus-slide { min-height:125px; }
+}
+@media(max-width:650px) {
+  .hero-visual { gap:8px; }
+  .hero-visual .focus-slide { min-height:118px; padding:13px 14px; }
+  .hero-visual .focus-slide h3 { font-size:1rem; }
+  .hero-visual .focus-slide p { font-size:.68rem; }
+  .hero-visual .focus-slide-art { flex-basis:38px; width:38px; height:38px; font-size:1.25rem; }
+  .hero-visual .focus-showcase-controls { padding:7px 10px; }
+  .custom-branding-section .section-title { font-size:clamp(1.18rem,4.5vw,1.45rem); line-height:1.22; }
+  .custom-branding-section .section-sub { font-size:.76rem; }
+}
