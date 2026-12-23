@@ -1097,3 +1097,48 @@ footer ul a:hover { opacity: 1; text-decoration: underline; }
   .client-card { display: block; }
   .client-emblem { margin-bottom: 6px; }
 }
+
+
+/* ─── PREMIUM MOTION & DIGITAL SERVICES ─── */
+.digital-teaser-section { padding-top: 30px; padding-bottom: 30px; background: linear-gradient(110deg,#f4faff 0%,#fff 55%,#eef8ff 100%); }
+.digital-teaser { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:26px 30px; border:1px solid #dceef9; border-radius:20px; background:rgba(255,255,255,.88); box-shadow:0 10px 30px rgba(0,78,130,.07); }
+.digital-teaser .section-sub { margin:0; max-width:620px; }
+.digital-teaser-link { flex-shrink:0; }
+.digital-services-section { position:relative; overflow:hidden; padding:54px 0 18px; margin-top:34px; border-radius:24px; background:linear-gradient(130deg,#052b55 0%,#075b91 58%,#0786ad 100%); color:#fff; }
+.digital-services-glow { position:absolute; width:360px; height:360px; right:-110px; top:-150px; border-radius:50%; background:radial-gradient(circle,rgba(144,224,239,.32),transparent 68%); animation:digitalGlow 8s ease-in-out infinite alternate; pointer-events:none; }
+.digital-services-content { position:relative; z-index:1; padding:0 34px 32px; }
+.digital-services-kicker { display:inline-block; padding:6px 12px; border:1px solid rgba(255,255,255,.25); border-radius:30px; background:rgba(255,255,255,.1); color:#d9f5ff; font-size:.72rem; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; }
+.digital-services-section h2 { margin:14px 0 10px; color:#fff; font-size:clamp(1.7rem,3vw,2.45rem); line-height:1.15; }
+.digital-services-intro { max-width:760px; color:rgba(255,255,255,.86); line-height:1.75; font-size:.94rem; }
+.digital-services-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:26px 0; }
+.digital-service-card { padding:20px 18px; border:1px solid rgba(255,255,255,.18); border-radius:15px; background:rgba(255,255,255,.09); backdrop-filter:blur(8px); transition:transform .25s ease,background .25s ease,border-color .25s ease; }
+.digital-service-card:hover { transform:translateY(-5px); background:rgba(255,255,255,.15); border-color:rgba(255,255,255,.38); }
+.digital-service-card>span { display:inline-flex; width:34px; height:34px; align-items:center; justify-content:center; border-radius:10px; background:rgba(255,255,255,.16); font-size:1.1rem; }
+.digital-service-card h3 { margin:12px 0 6px; color:#fff; font-size:1rem; }
+.digital-service-card p { margin:0; color:rgba(255,255,255,.82); font-size:.82rem; line-height:1.65; }
+.digital-services-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-top:20px; border-top:1px solid rgba(255,255,255,.2); }
+.digital-services-footer p { margin:0; max-width:560px; color:rgba(255,255,255,.9); font-size:.86rem; line-height:1.65; }
+.digital-services-cta { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px; padding:11px 20px; border-radius:30px; background:#fff; color:#064b7b; font-weight:700; font-size:.84rem; white-space:nowrap; transition:transform .2s ease,box-shadow .2s ease; }
+.digital-services-cta:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.2); }
+@keyframes digitalGlow { from { transform:translate3d(0,0,0) scale(.92); opacity:.65; } to { transform:translate3d(-22px,18px,0) scale(1.12); opacity:1; } }
+@keyframes softRise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+.hero-text .hero-eyebrow { animation:softRise .65s ease both; }
+.hero-text .hero-title { animation:softRise .8s .08s ease both; }
+.hero-text .hero-sub { animation:softRise .8s .16s ease both; }
+.hero-text .hero-btns { animation:softRise .8s .24s ease both; }
+.digital-teaser-link span, .digital-services-cta span { display:inline-block; transition:transform .2s ease; }
+.digital-teaser-link:hover span, .digital-services-cta:hover span { transform:translateX(4px); }
+@media(max-width:760px) {
+  .digital-teaser { align-items:flex-start; flex-direction:column; padding:20px 17px; gap:16px; }
+  .digital-teaser-link { width:100%; justify-content:center; text-align:center; }
+  .digital-services-section { padding-top:36px; margin-top:24px; border-radius:17px; }
+  .digital-services-content { padding:0 16px 22px; }
+  .digital-services-grid { grid-template-columns:1fr; gap:10px; margin:19px 0; }
+  .digital-service-card { padding:15px; }
+  .digital-service-card h3 { margin:8px 0 4px; }
+  .digital-services-footer { align-items:stretch; flex-direction:column; gap:14px; }
+  .digital-services-cta { width:100%; white-space:normal; text-align:center; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-text .hero-eyebrow,.hero-text .hero-title,.hero-text .hero-sub,.hero-text .hero-btns,.digital-services-glow { animation:none !important; }
+}
