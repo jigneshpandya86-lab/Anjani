@@ -1187,3 +1187,38 @@ footer ul a:hover { opacity: 1; text-decoration: underline; }
  .focus-showcase-track { transition:none; }
  .focus-dot,.focus-slide-cta { transition:none; }
 }
+
+
+/* ─── LANDING-PAGE SHOWCASE TYPOGRAPHY REFINEMENT ───
+   Slightly smaller type keeps the hero, rotating highlights and wedding
+   water section balanced and immediately scannable on mobile.
+*/
+.focus-showcase-section { padding-top:24px; padding-bottom:30px; }
+.focus-showcase-heading { margin-bottom:16px; }
+.focus-showcase-heading .section-tag { font-size:.68rem; }
+.focus-showcase-heading .section-title { font-size:clamp(1.35rem,2.5vw,1.9rem); }
+.focus-showcase-heading .section-sub { font-size:.82rem; line-height:1.55; }
+.focus-slide h3 { font-size:clamp(1.28rem,2.5vw,1.85rem); }
+.focus-slide p { font-size:.84rem; line-height:1.6; }
+.focus-slide-cta { font-size:.78rem; padding:10px 16px; }
+.custom-branding-section .section-title { font-size:clamp(1.45rem,2.6vw,2rem); line-height:1.2; }
+.custom-branding-section .section-sub { font-size:.86rem; line-height:1.6; }
+.custom-branding-section .branding-card h3 { font-size:.94rem; }
+.custom-branding-section .branding-card p { font-size:.78rem; line-height:1.55; }
+.custom-branding-section .branding-steps-header h3 { font-size:1.18rem; }
+.custom-branding-section .branding-steps-header p,
+.custom-branding-section .branding-step p { font-size:.78rem; line-height:1.55; }
+@media(max-width:650px) {
+  .focus-showcase-section { padding:20px 4% 26px; }
+  .focus-showcase-heading { margin-bottom:12px; }
+  .focus-showcase-heading .section-title { font-size:1.38rem; }
+  .focus-showcase-heading .section-sub { font-size:.76rem; }
+  .focus-slide { min-height:245px; padding:21px 17px; }
+  .focus-slide h3 { font-size:1.25rem; }
+  .focus-slide p { font-size:.77rem; line-height:1.5; margin-bottom:14px; }
+  .focus-slide-cta { font-size:.74rem; padding:9px 13px; }
+  .custom-branding-section .section-title { font-size:1.42rem; }
+  .custom-branding-section .section-sub { font-size:.8rem; line-height:1.55; }
+  .custom-branding-section .branding-card h3 { font-size:.84rem; }
+  .custom-branding-section .branding-card p { font-size:.72rem; line-height:1.48; }
+}
