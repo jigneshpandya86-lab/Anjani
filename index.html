@@ -345,6 +345,47 @@
   </div>
 </section>
 
+<!-- AUTO-ROTATING MAJOR SERVICES SHOWCASE -->
+<section class="focus-showcase-section" aria-label="Explore Anjani Water and digital services">
+  <div class="section-inner">
+    <div class="focus-showcase-heading">
+      <span class="section-tag">What We Do</span>
+      <h2 class="section-title">Solutions for Every Occasion &amp; Business</h2>
+      <p class="section-sub">Explore our key products and services. Use the arrows to browse, or let the showcase rotate automatically.</p>
+    </div>
+    <div class="focus-showcase" id="focusShowcase" aria-roledescription="carousel" aria-label="Our major products and services">
+      <div class="focus-showcase-track" id="focusShowcaseTrack">
+        <article class="focus-slide focus-slide-water" aria-label="Anjani Premium 200ml water">
+          <div class="focus-slide-copy"><span class="focus-slide-index">01 / 05 · OUR FLAGSHIP PRODUCT</span><h3>Anjani Premium 200ml Water</h3><p>Compact 200ml packaged drinking water for everyday convenience, gatherings and bulk requirements across Vadodara.</p><a href="contact.html?sku=ANJ-200#order" class="focus-slide-cta">Enquire for 200ml Supply <span>→</span></a></div><div class="focus-slide-art" aria-hidden="true">💧</div>
+        </article>
+        <article class="focus-slide focus-slide-events" aria-label="Custom event water bottles">
+          <div class="focus-slide-copy"><span class="focus-slide-index">02 / 05 · PERSONALised EVENTS</span><h3>Custom Bottles for Weddings &amp; Events</h3><p>Make celebrations memorable with personalised bottle labels for weddings, birthdays, anniversaries and special occasions.</p><a href="contact.html?sku=EVT-WED-200#order" class="focus-slide-cta">Explore Event Bottles <span>→</span></a></div><div class="focus-slide-art" aria-hidden="true">✦</div>
+        </article>
+        <article class="focus-slide focus-slide-bulk" aria-label="Bulk water supply">
+          <div class="focus-slide-copy"><span class="focus-slide-index">03 / 05 · BULK &amp; BUSINESS SUPPLY</span><h3>Supply for Caterers, Offices &amp; Businesses</h3><p>Plan your 200ml water requirement for catering teams, party plots, offices, showrooms and business events.</p><a href="contact.html?sku=ANJ-200#order" class="focus-slide-cta">Request Bulk Pricing <span>→</span></a></div><div class="focus-slide-art" aria-hidden="true">▦</div>
+        </article>
+        <article class="focus-slide focus-slide-sample" aria-label="Try a free sample">
+          <div class="focus-slide-copy"><span class="focus-slide-index">04 / 05 · FIRST-TIME CUSTOMERS</span><h3>Try Anjani Water Free</h3><p>New to Anjani? Request a complimentary 200ml sample in Vadodara and experience the product first.</p><a href="contact.html?sku=sample#order" class="focus-slide-cta">Book Your Free Sample <span>→</span></a></div><div class="focus-slide-art" aria-hidden="true">🎁</div>
+        </article>
+        <article class="focus-slide focus-slide-digital" aria-label="Premium website and app development">
+          <div class="focus-slide-copy"><span class="focus-slide-index">05 / 05 · DIGITAL SOLUTIONS</span><h3>Need a Premium Website or Mobile App?</h3><p>We also welcome enquiries for modern business websites, custom web applications and mobile app development in Vadodara.</p><a href="contact.html#digital-services" class="focus-slide-cta">Explore Website &amp; App Development <span>→</span></a></div><div class="focus-slide-art" aria-hidden="true">⌘</div>
+        </article>
+      </div>
+      <div class="focus-showcase-controls">
+        <div class="focus-showcase-dots" id="focusShowcaseDots" aria-label="Choose a service slide">
+          <button type="button" class="focus-dot is-active" aria-label="Show Anjani Premium 200ml Water" aria-current="true"></button>
+          <button type="button" class="focus-dot" aria-label="Show Custom Event Bottles"></button>
+          <button type="button" class="focus-dot" aria-label="Show Bulk Business Supply"></button>
+          <button type="button" class="focus-dot" aria-label="Show Free Sample"></button>
+          <button type="button" class="focus-dot" aria-label="Show Website and App Development"></button>
+        </div>
+        <div class="focus-showcase-arrows"><button type="button" id="focusPrev" aria-label="Previous service">←</button><button type="button" id="focusNext" aria-label="Next service">→</button></div>
+        <span class="focus-showcase-note">Auto-rotates · Pause by hovering or focusing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PRIORITY DELIVERY AREAS -->
 <!-- MARQUEE -->
 <div class="marquee-band">
@@ -790,18 +831,6 @@
   </div>
 </section>
 
-<!-- DIGITAL SERVICES DISCOVERY -->
-<section class="digital-teaser-section" aria-label="Website and app development services">
-  <div class="section-inner digital-teaser reveal">
-    <div>
-      <span class="section-tag">Beyond Water</span>
-      <h2 class="section-title">Need a Premium Website or Mobile App?</h2>
-      <p class="section-sub">We also take enquiries for modern, responsive websites and custom app development for businesses in Vadodara.</p>
-    </div>
-    <a class="btn-primary digital-teaser-link" href="contact.html#digital-services">Explore Website &amp; App Development <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-
 <!-- FREQUENTLY ASKED QUESTIONS -->
 <section style="background:#fff" id="faq">
   <div class="section-inner">
@@ -850,6 +879,50 @@
 <script src="site.js"></script>
 <script>
   SITE.init('index.html');
+
+  // Accessible auto-rotating homepage services showcase
+  (function () {
+    var root = document.getElementById('focusShowcase');
+    var track = document.getElementById('focusShowcaseTrack');
+    var dotsWrap = document.getElementById('focusShowcaseDots');
+    if (!root || !track || !dotsWrap) return;
+    var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll('.focus-dot'));
+    var slides = Array.prototype.slice.call(track.children);
+    var current = 0, timer = null, paused = false;
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
+      dots.forEach(function (dot, i) {
+        var active = i === current;
+        dot.classList.toggle('is-active', active);
+        if (active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+    function stop() { if (timer) window.clearInterval(timer); timer = null; }
+    function start() {
+      stop();
+      if (!paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden) {
+        timer = window.setInterval(function () { show(current + 1); }, 5200);
+      }
+    }
+    dots.forEach(function (dot, i) { dot.addEventListener('click', function () { show(i); start(); }); });
+    document.getElementById('focusPrev').addEventListener('click', function () { show(current - 1); start(); });
+    document.getElementById('focusNext').addEventListener('click', function () { show(current + 1); start(); });
+    root.addEventListener('mouseenter', function () { paused = true; stop(); });
+    root.addEventListener('mouseleave', function () { paused = false; start(); });
+    root.addEventListener('focusin', function () { paused = true; stop(); });
+    root.addEventListener('focusout', function (event) {
+      if (!root.contains(event.relatedTarget)) { paused = false; start(); }
+    });
+    root.addEventListener('touchstart', function () { paused = true; stop(); }, { passive: true });
+    root.addEventListener('touchend', function () {
+      window.setTimeout(function () { paused = false; start(); }, 4500);
+    }, { passive: true });
+    document.addEventListener('visibilitychange', start);
+    show(0);
+    start();
+  }());
 
   // Load 3 preview updates
   var updatesUrl = (window.location.protocol === 'file:') ? 
