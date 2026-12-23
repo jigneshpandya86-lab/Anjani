@@ -303,6 +303,26 @@
 
 @media(max-width:900px){.hero-inner{grid-template-columns:1fr;text-align:center;gap:28px;padding:32px 5%}.hero-visual{order:-1}.hero-sub{margin:0 auto 24px}.hero-btns{justify-content:center}.bottle-wrap{width:190px;height:270px;margin:0 auto}.updates-preview-grid{grid-template-columns:1fr 1fr}.pages-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.hero-title{font-size:2.2rem}.hero-btns{flex-direction:column;align-items:center}.hero-btns a{width:100%;justify-content:center}.bottle-wrap{width:155px;height:220px}.updates-preview-grid{grid-template-columns:1fr}.pages-grid{grid-template-columns:1fr}}
+
+/* ─── MOBILE-FIRST HERO IMAGE CAROUSEL ─── */
+.hero-image-carousel { width:min(100%,360px); height:380px; margin:0 auto; position:relative; overflow:hidden; border-radius:18px; }
+.hero-image-track { position:relative; width:100%; height:100%; }
+.hero-image-slide { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; transform:translateX(18px) scale(.985); transition:opacity .65s ease,transform .65s ease; pointer-events:none; }
+.hero-image-slide.is-active { opacity:1; transform:translateX(0) scale(1); pointer-events:auto; }
+.hero-image-slide img { display:block; width:100%; height:100%; object-fit:contain; border-radius:14px; }
+.hero-image-dots { position:absolute; z-index:3; left:0; right:0; bottom:9px; display:flex; justify-content:center; align-items:center; gap:8px; }
+.hero-image-dot { width:8px; height:8px; padding:0; border:0; border-radius:20px; background:rgba(4,55,94,.3); box-shadow:0 1px 4px rgba(0,0,0,.12); cursor:pointer; transition:width .25s,background .25s; }
+.hero-image-dot.is-active { width:23px; background:#087eb3; }
+@media(max-width:900px) { .hero-image-carousel { width:min(100%,340px); height:340px; } }
+@media(max-width:600px) {
+  .hero-image-carousel { width:min(100%,330px); height:330px; }
+  .hero-title { font-size:clamp(1.62rem,7vw,1.88rem); line-height:1.12; margin-bottom:10px; }
+  .hero-eyebrow { font-size:.61rem; letter-spacing:1.2px; line-height:1.5; }
+  .hero-sub { font-size:.82rem; line-height:1.58; }
+}
+@media(max-width:380px) { .hero-image-carousel { height:300px; } .hero-title { font-size:1.55rem; } }
+@media(prefers-reduced-motion:reduce) { .hero-image-slide,.hero-image-dot { transition:none; } }
+
 </style>
 </head>
 <body>
@@ -328,13 +348,20 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="bottle-wrap">
+      <div class="bottle-wrap hero-image-carousel" id="heroImageCarousel" aria-roledescription="carousel" aria-label="Anjani Water product and service highlights">
         <div class="bottle-glow"></div>
-        <div class="droplets">
-          <div class="droplet"></div><div class="droplet"></div><div class="droplet"></div>
-          <div class="droplet"></div><div class="droplet"></div>
+        <div class="hero-image-track" id="heroImageTrack">
+          <div class="hero-image-slide is-active"><img src="Images/anjani-hero.webp" alt="Anjani Premium 200ml packaged drinking water bottle" width="420" height="520" fetchpriority="high"></div>
+          <div class="hero-image-slide"><img src="Images/update-wedding-supply.webp" alt="Anjani 200ml water bottle supply for weddings and events" width="420" height="520" loading="lazy"></div>
+          <div class="hero-image-slide"><img src="Images/update-office-delivery.webp" alt="Anjani packaged drinking water for offices and businesses" width="420" height="520" loading="lazy"></div>
+          <div class="hero-image-slide"><img src="Images/OurClients.webp" alt="Anjani Water clients and business customers" width="420" height="520" loading="lazy"></div>
         </div>
-        <img id="hero-bottle" src="Images/anjani-hero.webp" alt="Anjani 200ml packaged drinking water bottle sale Vadodara" class="bottle-svg" width="240" height="340" fetchpriority="high">
+        <div class="hero-image-dots" id="heroImageDots" aria-label="Choose an image slide">
+          <button type="button" class="hero-image-dot is-active" aria-label="Show Anjani 200ml bottle" aria-current="true"></button>
+          <button type="button" class="hero-image-dot" aria-label="Show wedding supply"></button>
+          <button type="button" class="hero-image-dot" aria-label="Show office delivery"></button>
+          <button type="button" class="hero-image-dot" aria-label="Show Anjani clients"></button>
+        </div>
       </div>
     </div>
   </div>
@@ -922,6 +949,43 @@
     document.addEventListener('visibilitychange', start);
     show(0);
     start();
+  }());
+
+
+  // Mobile-friendly rotating hero image carousel
+  (function () {
+    var root = document.getElementById('heroImageCarousel');
+    var track = document.getElementById('heroImageTrack');
+    var dotsWrap = document.getElementById('heroImageDots');
+    if (!root || !track || !dotsWrap) return;
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.hero-image-slide'));
+    var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll('.hero-image-dot'));
+    var current = 0, timer = null, paused = false;
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) { slide.classList.toggle('is-active', i === current); });
+      dots.forEach(function (dot, i) {
+        var active = i === current;
+        dot.classList.toggle('is-active', active);
+        if (active) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
+      });
+    }
+    function stop() { if (timer) window.clearInterval(timer); timer = null; }
+    function start() {
+      stop();
+      if (!paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden) {
+        timer = window.setInterval(function () { show(current + 1); }, 4200);
+      }
+    }
+    dots.forEach(function (dot, i) { dot.addEventListener('click', function () { show(i); start(); }); });
+    root.addEventListener('mouseenter', function () { paused = true; stop(); });
+    root.addEventListener('mouseleave', function () { paused = false; start(); });
+    root.addEventListener('focusin', function () { paused = true; stop(); });
+    root.addEventListener('focusout', function (event) { if (!root.contains(event.relatedTarget)) { paused = false; start(); } });
+    root.addEventListener('touchstart', function () { paused = true; stop(); }, { passive: true });
+    root.addEventListener('touchend', function () { window.setTimeout(function () { paused = false; start(); }, 3500); }, { passive: true });
+    document.addEventListener('visibilitychange', start);
+    show(0); start();
   }());
 
   // Load 3 preview updates
